@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Learning Resources — Ocean AI Seychelles</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #080f1a;
+      --surface: #0f1c2e;
+      --border:  #1a2d44;
+      --text:    #dce8f5;
+      --muted:   #6b8fae;
+      --accent:  #0ea5e9;
+      --free:    #10b981;
+      --online:  #7c3aed;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ─────────────────────────────────────── */
+
+    header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin-top: 0.4rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── FILTERS ────────────────────────────────────── */
+
+    .filters {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 2rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover       { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active      { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* ── GRID ───────────────────────────────────────── */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1.25rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    /* ── CARDS ──────────────────────────────────────── */
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
+    }
+
+    /* Cover */
+    .cover-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: linear-gradient(150deg, #0f1c2e, #0a1628);
+      line-height: 1.4;
+    }
+
+    /* Badges overlay */
+    .badges {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .badge {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-free   { background: var(--free);   color: #fff; }
+    .badge-online { background: var(--online);  color: #fff; }
+
+    /* Card text */
+    .card-body {
+      padding: 0.7rem 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-author {
+      font-size: 0.73rem;
+      color: var(--muted);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Free Community Learning Resources</h1>
+    <p>Curated deep learning books and online resources — Ocean AI Seychelles.</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="free">Free only</button>
+    <button class="filter-btn" data-filter="online">Online resources</button>
+    <button class="filter-btn" data-filter="book">Books</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    Ocean AI Seychelles &mdash; Community learning resources
+  </footer>
+
+  <script>
+    // ================================================================
+    // HOW TO ADD A RESOURCE
+    // ================================================================
+    //
+    // Add a new object to the `resources` array below.
+    //
+    // Fields:
+    //
+    //   title    (required)  Full title of the book or resource
+    //   author   (required)  Author name(s) as a string
+    //   isbn     (optional)  ISBN-13 with no dashes or spaces.
+    //                        Used to automatically fetch the cover image
+    //                        from Open Library. Look up ISBNs at:
+    //                        https://openlibrary.org
+    //                        Set to null for online-only resources.
+    //   type     (required)  "book" or "online"
+    //   free     (required)  true if the resource is officially free
+    //   url      (required)  Where to send the user when they click the card.
+    //                        Use the official site, Open Library page, or
+    //                        GitHub repo. Avoid linking to pirated copies.
+    //
+    // Example — adding a new online resource:
+    //
+    //   {
+    //     title:  "The Annotated Transformer",
+    //     author: "Rush et al.",
+    //     isbn:   null,
+    //     type:   "online",
+    //     free:   true,
+    //     url:    "https://nlp.seas.harvard.edu/annotated-transformer/",
+    //   },
+    //
+    // Example — adding a paid book:
+    //
+    //   {
+    //     title:  "Deep Learning with Python",
+    //     author: "François Chollet",
+    //     isbn:   "9781617296864",
+    //     type:   "book",
+    //     free:   false,
+    //     url:    "https://openlibrary.org/search?q=Deep+Learning+with+Python+Chollet",
+    //   },
+    //
+    // ================================================================
+
+    const resources = [
+
+      // ── BOOKS ──────────────────────────────────────────────────────────
+
+      {
+        title:  "Understanding Deep Learning",
+        author: "Simon J.D. Prince",
+        isbn:   "9780262048644",
+        type:   "book",
+        free:   true,
+        url:    "https://udlbook.github.io/udlbook/",
+      },
+      {
+        title:  "Deep Learning for Coders with fastai and PyTorch",
+        author: "Jeremy Howard & Sylvain Gugger",
+        isbn:   "9781492045526",
+        type:   "book",
+        free:   true,
+        url:    "https://github.com/fastai/fastbook",
+      },
+      {
+        title:  "Deep Learning with Python",
+        author: "François Chollet",
+        isbn:   "9781617296864",
+        type:   "book",
+        free:   false,
+        url:    "https://openlibrary.org/search?q=Deep+Learning+with+Python+Chollet",
+      },
+      {
+        title:  "Deep Learning with PyTorch",
+        author: "Stevens, Antiga & Viehmann",
+        isbn:   "9781617295263",
+        type:   "book",
+        free:   false,
+        url:    "https://openlibrary.org/search?q=Deep+Learning+with+PyTorch",
+      },
+      {
+        title:  "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+        author: "Aurélien Géron",
+        isbn:   "9781098125974",
+        type:   "book",
+        free:   false,
+        url:    "https://openlibrary.org/search?q=Hands-On+Machine+Learning+Geron",
+      },
+
+      // ── ONLINE RESOURCES ───────────────────────────────────────────────
+
+      {
+        title:  "Dive into Deep Learning",
+        author: "Zhang, Lipton, Li & Smola",
+        isbn:   null,
+        type:   "online",
+        free:   true,
+        url:    "https://d2l.ai",
+      },
+      {
+        title:  "GPT in 60 Lines of NumPy",
+        author: "Jay Mody",
+        isbn:   null,
+        type:   "online",
+        free:   true,
+        url:    "https://jaykmody.com/blog/gpt-from-scratch/",
+      },
+
+    ];
+
+    // ── RENDER ─────────────────────────────────────────────────────────────
+
+    const grid = document.getElementById('grid');
+
+    function render(filter) {
+      grid.innerHTML = '';
+
+      resources.forEach(r => {
+        const visible =
+          filter === 'all'    ||
+          (filter === 'free'   && r.free)              ||
+          (filter === 'online' && r.type === 'online') ||
+          (filter === 'book'   && r.type === 'book');
+
+        const card = document.createElement('a');
+        card.href      = r.url;
+        card.target    = '_blank';
+        card.rel       = 'noopener noreferrer';
+        card.className = 'card' + (visible ? '' : ' hidden');
+
+        const coverHtml = r.isbn
+          ? `<img
+               src="https://covers.openlibrary.org/b/isbn/${r.isbn}-L.jpg"
+               alt="${r.title} cover"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+             >
+             <div class="cover-placeholder" style="display:none">${r.title}</div>`
+          : `<div class="cover-placeholder">${r.title}</div>`;
+
+        card.innerHTML = `
+          <div class="cover-wrap">
+            ${coverHtml}
+            <div class="badges">
+              ${r.free            ? '<span class="badge badge-free">Free</span>'   : ''}
+              ${r.type === 'online' ? '<span class="badge badge-online">Online</span>' : ''}
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${r.title}</div>
+            <div class="card-author">${r.author}</div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    // ── FILTERS ────────────────────────────────────────────────────────────
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.filter);
+      });
+    });
+
+    render('all');
+  </script>
+
+</body>
+</html>
